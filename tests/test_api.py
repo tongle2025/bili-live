@@ -31,6 +31,9 @@ class TestApiHelpers(unittest.TestCase):
         self.assertEqual(extract_room_number("https://live.bilibili.com/blanc/6?liteVersion=true"), 6)
         self.assertIsNone(extract_room_number("not-a-room"))
 
+    def test_extract_room_number_rejects_superscript(self):
+        self.assertIsNone(extract_room_number("²"))
+
     def test_parse_cookie_string(self):
         c = parse_cookie_string("Cookie: SESSDATA=abc%2C123; bili_jct=xyz; DedeUserID=42;")
         self.assertEqual(c["SESSDATA"], "abc%2C123")

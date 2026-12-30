@@ -117,7 +117,7 @@ class ConfigStore:
 
     def find_room(self, query: str) -> Optional[Dict[str, Any]]:
         q = query.strip()
-        if q.isdigit():
+        if q.isdecimal():
             idx = int(q)
             if 1 <= idx <= len(self.rooms):
                 return self.rooms[idx - 1]

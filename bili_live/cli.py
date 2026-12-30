@@ -328,7 +328,7 @@ def _enter_room_session(
                     print(f"当前画质：{_qn_name(target_qn)} ({target_qn})；可选：{desc}")
                 else:
                     print(f"当前目标画质：{_qn_name(target_qn)} ({target_qn})，用法：/qn 10000")
-            elif parts[1].isdigit():
+            elif parts[1].isdecimal():
                 target_qn = int(parts[1])
                 stream_info, line_idx = _open_stream(
                     store, client, room_id, display_name, title, target_qn, line_idx=0
@@ -398,7 +398,7 @@ def _interactive_home(store: ConfigStore, client: BiliClient) -> None:
                 continue
             if not target:
                 continue
-            if target.isdigit() and 1 <= int(target) <= len(store.rooms):
+            if target.isdecimal() and 1 <= int(target) <= len(store.rooms):
                 removed = store.rooms.pop(int(target) - 1)
                 store.save()
                 print(f"🗑️  已删除：{removed['name']} ({removed['room_id']})")
@@ -549,7 +549,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.command == "rm":
         removed = None
-        if args.target.isdigit() and 1 <= int(args.target) <= len(store.rooms):
+        if args.target.isdecimal() and 1 <= int(args.target) <= len(store.rooms):
             removed = store.rooms.pop(int(args.target) - 1)
             store.save()
         else:

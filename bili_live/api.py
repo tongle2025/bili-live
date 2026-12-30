@@ -70,7 +70,7 @@ def format_cookie_header(cookies: Dict[str, str]) -> str:
 def extract_room_number(text: str) -> Optional[int]:
     """Extract numeric room ID from a URL or plain number string."""
     s = text.strip()
-    if s.isdigit():
+    if s.isdecimal():
         return int(s)
     m = re.search(r"live\.bilibili\.com/(?:blanc/|h5/)?(\d+)", s)
     if m:
